@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>TRINITY — Rural Intelligence Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="css/style.css"/>
+<script>
+// ── TRINITY AI Key ──
+// Get FREE Gemini key at: https://aistudio.google.com → Get API Key
+window.__TRINITY_KEY__ = 'AIzaSyBZxoH-YaUtArUrf4h6hqnYaSdYc8i5LWQ';
+</script>
+</head>
+<body>
+
+<!-- ALERT MODAL OVERLAY -->
+<div id="alert-overlay" onclick="closeAlert()">
+  <div id="alert-modal" onclick="event.stopPropagation()">
+    <div id="alert-modal-icon"></div>
+    <div id="alert-modal-title"></div>
+    <div id="alert-modal-body"></div>
+    <div id="alert-modal-actions"></div>
+    <button class="alert-close-btn" onclick="closeAlert()">✕ Close</button>
+  </div>
+</div>
+
+<!-- ALERTS TICKER -->
+<div id="alerts-bar">
+  <div class="alerts-label" id="alerts-label-el">🔔 LIVE ALERTS</div>
+  <div id="alerts-ticker"></div>
+</div>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="logo">TRI<span>NITY</span><div class="logo-dot"></div></div>
+  <div class="nav-right">
+    <div class="nav-tabs">
+      <button class="nav-tab active" onclick="switchTab('krishi',this)">
+        <span class="nav-tab-icon">🌾</span>
+        <span class="nav-tab-text" data-k="nav_krishi">Krishi</span>
+        <span class="nbadge">Agri</span>
+      </button>
+      <button class="nav-tab" onclick="switchTab('arogya',this)">
+        <span class="nav-tab-icon">🏥</span>
+        <span class="nav-tab-text" data-k="nav_arogya">Arogya</span>
+        <span class="nbadge">Health</span>
+      </button>
+      <button class="nav-tab" onclick="switchTab('schemes',this)">
+        <span class="nav-tab-icon">📋</span>
+        <span class="nav-tab-text" data-k="nav_schemes">Schemes</span>
+        <span class="nbadge">AI</span>
+      </button>
+      <button class="nav-tab" onclick="switchTab('dashboard',this)">
+        <span class="nav-tab-icon">📊</span>
+        <span class="nav-tab-text" data-k="nav_dashboard">Dashboard</span>
+        <span class="nbadge">MY</span>
+      </button>
+    </div>
+    <button id="stop-speak-btn" onclick="stopSpeaking()" title="Stop speaking" style="display:none;padding:.3rem .65rem;border-radius:8px;background:var(--red-bg);border:1px solid rgba(239,68,68,.2);color:var(--red2);font-size:.76rem;font-weight:600;cursor:pointer;">🔇 Stop</button>
+    <div class="lang-toggle">
+      <button class="lang-btn active" onclick="setLang('en',this)">EN</button>
+      <button class="lang-btn" onclick="setLang('te',this)">తె</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-bg-shapes">
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+    <div class="shape shape-3"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-pill">
+      <span class="hero-pill-dot"></span>
+      <span id="hero-pill-txt">Built for Rural Telangana</span>
+    </div>
+    <h1 class="hero-h1" id="hero-heading">
+      <span class="hero-line-1" id="hero-l1">Gaon Ka</span>
+      <span class="hero-line-2"><em id="hero-l2">Google</em></span>
+      <span class="hero-line-3" id="hero-l3">for Telangana</span>
+    </h1>
+    <p class="hero-sub" id="hero-sub-txt">Voice · AI Crop Disease · Health · Govt Schemes · Dashboard — Telugu-first.</p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num">5</div>
+        <div class="hero-stat-lbl" id="stat-lbl-1">Features</div>
+      </div>
+      <div class="hero-stat-div"></div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">33</div>
+        <div class="hero-stat-lbl" id="stat-lbl-2">Districts</div>
+      </div>
+      <div class="hero-stat-div"></div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">1L+</div>
+        <div class="hero-stat-lbl" id="stat-lbl-3">Farmers</div>
+      </div>
+      <div class="hero-stat-div"></div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">AI</div>
+        <div class="hero-stat-lbl" id="stat-lbl-4">Powered</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="main">
+
+<!-- ═══ KRISHI ═══ -->
+<div id="tab-krishi" class="module active">
+  <div class="mod-header">
+    <div class="mod-title">
+      <div class="mod-icon ic-g">🌾</div>
+      <span data-k="krishi_title">Krishi Assistant</span>
+    </div>
+    <div class="mod-header-right">
+      <span class="tag tg">Agri + AI Track</span>
+    </div>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" style="position:absolute;right:-10px;bottom:-18px;width:110px;height:110px;opacity:0.07;pointer-events:none;" fill="currentColor">
+      <!-- Farmer: hat + body + wheat -->
+      <ellipse cx="60" cy="28" rx="28" ry="8" fill="#22c55e"/>
+      <rect x="52" y="28" width="16" height="4" rx="2" fill="#22c55e"/>
+      <circle cx="60" cy="22" r="10" fill="#22c55e"/>
+      <path d="M40 70 Q60 55 80 70 L85 100 H35 Z" fill="#22c55e"/>
+      <line x1="60" y1="70" x2="60" y2="105" stroke="#22c55e" stroke-width="3"/>
+      <!-- wheat stalks -->
+      <path d="M20 95 Q25 80 30 65 Q35 80 20 95" fill="#22c55e"/>
+      <path d="M90 95 Q95 80 100 65 Q85 80 90 95" fill="#22c55e"/>
+      <circle cx="25" cy="63" r="5" fill="#22c55e"/>
+      <circle cx="95" cy="63" r="5" fill="#22c55e"/>
+    </svg>
+  </div>
+
+  <div class="sub-tabs">
+    <button class="stab active" id="ksub-advice" onclick="showKrishiSub('advice',this)">
+      🌾 <span data-k="crop_advice">Crop Advice</span>
+    </button>
+    <button class="stab" id="ksub-disease" onclick="showKrishiSub('disease',this)">
+      🔬 <span data-k="disease_detect">Disease Detect</span>
+    </button>
+    <button class="stab" id="ksub-calendar" onclick="showKrishiSub('calendar',this)">
+      📅 <span data-k="sowing_calendar">Sowing Calendar</span>
+    </button>
+    <button class="stab" id="ksub-profit" onclick="showKrishiSub('profit',this)">
+      💰 <span data-k="pp_tab">Profit Predictor</span>
+    </button>
+  </div>
+
+  <!-- Crop Advice -->
+  <div id="ksub-advice-panel">
+    <div class="g2">
+      <div class="card">
+        <div class="card-title" data-k="farm_details">Farm Details</div>
+        <div class="voice-row">
+          <div class="voice-row-text">
+            <div class="voice-row-title" data-k="voice_hint">🎤 Voice Input</div>
+            <div class="voice-row-sub" data-k="voice_sub">Speak in Telugu or English</div>
+          </div>
+          <button class="voice-btn" id="voice-krishi" onclick="startVoice('krishi')">🎤</button>
+        </div>
+        <label data-k="lbl_district">District</label><select id="k-dist"></select>
+        <label data-k="lbl_land">Land Size (Acres)</label><input type="number" id="k-land" placeholder="e.g. 3"/>
+        <label data-k="lbl_soil">Soil Type</label>
+        <select id="k-soil">
+          <option value="Black Cotton Soil">Black Cotton Soil</option>
+          <option value="Red Soil">Red Soil</option>
+          <option value="Alluvial Soil">Alluvial Soil</option>
+          <option value="Sandy Soil">Sandy Soil</option>
+        </select>
+        <label data-k="lbl_season">Season</label>
+        <select id="k-season">
+          <option value="Kharif (June–Oct)">Kharif (June–Oct)</option>
+          <option value="Rabi (Nov–Feb)">Rabi (Nov–Feb)</option>
+          <option value="Zaid (Mar–May)">Zaid (Mar–May)</option>
+        </select>
+        <label data-k="lbl_water">Water Source</label>
+        <select id="k-water">
+          <option value="Borewell">Borewell</option>
+          <option value="Canal / River">Canal / River</option>
+          <option value="Rainfed">Rainfed</option>
+          <option value="Drip Irrigation">Drip Irrigation</option>
+        </select>
+        <button class="btn btn-g" onclick="getCrops()" id="k-btn" data-k="btn_crop">Get Crop Advice</button>
+      </div>
+      <div>
+        <div class="card weather-card">
+          <div class="card-title">📡 <span data-k="weather_title">Weather Forecast</span></div>
+          <div class="weather-wrap" id="weather-wrap"></div>
+        </div>
+        <div id="k-result" class="card gap" style="display:none;"></div>
+      </div>
+    </div>
+    <div class="card gap">
+      <div class="card-title" data-k="mandi_title">📈 Live Mandi Prices (₹/Quintal)</div>
+      <div class="g6" id="mandi"></div>
+    </div>
+  </div>
+
+  <!-- Disease Detect -->
+  <div id="ksub-disease-panel" style="display:none;">
+    <div class="g2">
+      <div class="card">
+        <div class="card-title">🔬 AI Crop Disease Detector</div>
+        <div class="ai-banner">
+          <div class="ai-banner-icon">✨</div>
+          <div>
+            <div class="ai-banner-title">Powered by Claude Vision AI</div>
+            <div class="ai-banner-sub" data-k="upload_sub">Upload photo of diseased leaf or stem</div>
+          </div>
+        </div>
+        <label data-k="lbl_crop_type">Crop Type</label>
+        <select id="d-crop">
+          <option>Paddy (Rice)</option><option>Cotton</option><option>Maize</option>
+          <option>Groundnut</option><option>Soybean</option><option>Wheat</option>
+          <option>Sugarcane</option><option>Tomato</option><option>Chilli</option><option>Other</option>
+        </select>
+        <label data-k="upload_label">Upload Crop Photo</label>
+        <div class="upload-zone" id="upload-zone">
+          <input type="file" id="crop-img" accept="image/*" onchange="previewImg(this)"/>
+          <div class="upload-icon">📸</div>
+          <div class="upload-title" data-k="upload_title">Click or drag crop photo here</div>
+          <div class="upload-hint" data-k="upload_sub">🌿 Crop / Plant photos only — JPG or PNG</div>
+        </div>
+        <img id="img-preview" class="preview-img" style="display:none;" alt="preview"/>
+        <button class="btn btn-g" onclick="detectDisease()" id="d-btn" data-k="btn_detect">🔬 Detect Disease &amp; Get Advice</button>
+      </div>
+      <div id="d-result" class="card" style="display:none;"></div>
+    </div>
+  </div>
+
+  <!-- Profit Predictor -->
+  <div id="ksub-profit-panel" style="display:none;">
+    <div class="g2">
+      <div class="card">
+        <div class="card-title" data-k="pp_title">💰 Profit Predictor</div>
+        <div class="ai-banner">
+          <div class="ai-banner-icon">🔥</div>
+          <div>
+            <div class="ai-banner-title" data-k="pp_banner_title">Ee crop veyadam worth ah?</div>
+            <div class="ai-banner-sub" data-k="pp_banner_sub">Investment, return &amp; risk — one click lo telusukondi</div>
+          </div>
+        </div>
+        <label data-k="pp_lbl_crop">Crop</label>
+        <select id="pp-crop">
+          <option value="Cotton">Cotton / పత్తి</option>
+          <option value="Paddy">Paddy / వరి</option>
+          <option value="Maize">Maize / మొక్కజొన్న</option>
+          <option value="Groundnut">Groundnut / వేరుశనగ</option>
+          <option value="Soybean">Soybean / సోయాబీన్</option>
+          <option value="Wheat">Wheat / గోధుమ</option>
+          <option value="Sugarcane">Sugarcane / చెరకు</option>
+          <option value="Tur Dal">Tur Dal / కంది పప్పు</option>
+        </select>
+        <label data-k="pp_lbl_acres">Land Size (Acres)</label>
+        <input type="number" id="pp-acres" placeholder="e.g. 2" min="0.5" step="0.5" value="2"/>
+        <label data-k="pp_lbl_water">Water Source</label>
+        <select id="pp-water">
+          <option value="Borewell">Borewell</option>
+          <option value="Canal">Canal / River</option>
+          <option value="Rainfed">Rainfed</option>
+          <option value="Drip">Drip Irrigation</option>
+        </select>
+        <label data-k="pp_lbl_season">Season</label>
+        <select id="pp-season">
+          <option value="Kharif">Kharif (June–Oct)</option>
+          <option value="Rabi">Rabi (Nov–Feb)</option>
+          <option value="Zaid">Zaid (Mar–May)</option>
+        </select>
+        <button class="btn btn-g" onclick="calcProfit()" id="pp-btn" data-k="btn_profit">💰 Calculate Profit</button>
+      </div>
+      <div id="pp-result" style="display:none;"></div>
+    </div>
+  </div>
+
+  <!-- Sowing Calendar -->
+  <div id="ksub-calendar-panel" style="display:none;">
+    <div class="g2">
+      <div class="card">
+        <div class="card-title">📅 <span data-k="sowing_calendar">Smart Sowing Calendar</span></div>
+        <label data-k="lbl_district">District</label><select id="cal-dist"></select>
+        <label data-k="lbl_soil">Soil Type</label>
+        <select id="cal-soil">
+          <option value="Black Cotton Soil">Black Cotton Soil</option>
+          <option value="Red Soil">Red Soil</option>
+          <option value="Alluvial Soil">Alluvial Soil</option>
+          <option value="Sandy Soil">Sandy Soil</option>
+        </select>
+        <label data-k="lbl_crop_select">Crop</label>
+        <select id="cal-crop">
+          <option>Cotton / పత్తి</option><option>Paddy / వరి</option>
+          <option>Maize / మొక్కజొన్న</option><option>Groundnut / వేరుశనగ</option>
+          <option>Soybean / సోయాబీన్</option><option>Wheat / గోధుమ</option><option>Chickpea / శనగ</option>
+        </select>
+        <button class="btn btn-g" onclick="generateCalendar()" id="cal-btn" data-k="btn_calendar">📅 Generate Sowing Calendar</button>
+      </div>
+      <div id="cal-result" class="card" style="display:none;"></div>
+    </div>
+    <div id="cal-months" style="display:none;" class="gap"></div>
+  </div>
+</div>
+
+<!-- ═══ AROGYA ═══ -->
+<div id="tab-arogya" class="module">
+  <div class="mod-header">
+    <div class="mod-title"><div class="mod-icon ic-b">🏥</div><span data-k="arogya_title">Arogya Sahayak</span></div>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" style="position:absolute;right:-10px;bottom:-18px;width:110px;height:110px;opacity:0.07;pointer-events:none;" fill="#3b82f6">
+      <!-- Doctor: stethoscope + cross -->
+      <circle cx="60" cy="22" r="12" fill="#3b82f6"/>
+      <path d="M42 50 Q60 38 78 50 L82 85 Q82 100 60 100 Q38 100 38 85 Z" fill="#3b82f6"/>
+      <!-- stethoscope -->
+      <path d="M48 55 Q40 70 42 85 Q44 95 55 95 Q65 95 65 85 L65 75" stroke="#3b82f6" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <circle cx="65" cy="72" r="6" fill="#3b82f6"/>
+      <!-- cross on chest -->
+      <rect x="56" y="60" width="8" height="20" rx="2" fill="white" opacity="0.8"/>
+      <rect x="50" y="66" width="20" height="8" rx="2" fill="white" opacity="0.8"/>
+    </svg>
+    <span class="tag tb">Health Track</span>
+  </div>
+
+  <!-- Arogya Sub-tabs -->
+  <div class="sub-tabs" style="margin-bottom:1.1rem;">
+    <button class="stab active" id="arogya-sub-btn-general" onclick="switchArogyaSub('general',this)">
+      🩺 <span data-k="symptom_check_tab">Symptom Check</span>
+    </button>
+    <button class="stab" id="arogya-sub-btn-maternal" onclick="switchArogyaSub('maternal',this)">
+      🤰 <span data-k="mother_child_tab">Mother &amp; Child</span>
+      <span class="nbadge" style="margin-left:.25rem;">NEW</span>
+    </button>
+    <button class="stab" id="arogya-sub-btn-reminder" onclick="switchArogyaSub('reminder',this)">
+      💊 <span data-k="medicine_reminder_tab">Medicine Reminder</span>
+    </button>
+  </div>
+
+  <!-- General Symptom Panel -->
+  <div id="arogya-panel-general">
+  <div class="g2">
+    <div class="card">
+      <div class="card-title" data-k="patient_details">Patient Details</div>
+      <div class="voice-row">
+        <div class="voice-row-text">
+          <div class="voice-row-title" data-k="voice_symptom_hint">🎤 Speak Symptoms</div>
+          <div class="voice-row-sub" id="voice-sub-arogya">Say symptoms in Telugu or English</div>
+        </div>
+        <button class="voice-btn" id="voice-arogya" onclick="startVoice('arogya')">🎤</button>
+      </div>
+      <label data-k="lbl_age">Age</label><input type="number" id="a-age" placeholder="e.g. 45"/>
+      <label data-k="lbl_gender">Gender</label>
+      <select id="a-gender">
+        <option data-k="opt_male">Male</option><option data-k="opt_female">Female</option><option data-k="opt_other">Other</option>
+      </select>
+      <div class="loc-box">
+        <div class="loc-icon">📍</div>
+        <div class="loc-info">
+          <strong id="loc-name" data-k="loc_unknown">Location not detected</strong>
+          <span id="loc-sub" data-k="loc_sub_txt">Enable GPS for nearest hospitals</span>
+        </div>
+        <button class="loc-btn" onclick="getLocation()" id="loc-btn" data-k="loc_detect_btn">📡 Detect</button>
+      </div>
+      <label data-k="lbl_district2">Or Select District</label><select id="a-dist"></select>
+      <label data-k="lbl_symptoms">Select Symptoms</label>
+      <div class="chips-wrap" id="chips"></div>
+      <label data-k="lbl_other_symptoms">Additional Symptoms</label>
+      <textarea id="a-other" data-placeholder-k="ph_symptoms"></textarea>
+      <button class="btn btn-b" onclick="diagnose()" id="a-btn" data-k="btn_diagnose">Analyze Symptoms</button>
+    </div>
+    <div>
+      <div id="a-result" class="card" style="display:none;"></div>
+      <div class="card gap">
+        <div class="card-title" data-k="hosp_title">🏥 Nearby Govt Hospitals</div>
+        <div id="hosps"></div>
+        <div class="emergency" data-k="emergency_txt">🚨 Emergency: Call <strong>108</strong> (Free Ambulance — 24/7)</div>
+      </div>
+    </div>
+  </div>
+  </div><!-- /arogya-panel-general -->
+
+  <!-- Mother & Child Health Panel -->
+  <div id="arogya-panel-maternal" style="display:none;">
+    <div class="sub-tabs" style="margin-bottom:1rem;flex-wrap:wrap;">
+      <button class="mstab stab active" id="mstab-btn-pregnancy" onclick="switchMaternalTab('pregnancy')" data-k="mat_tab_pregnancy">🤰 Pregnancy</button>
+      <button class="mstab stab" id="mstab-btn-child"    onclick="switchMaternalTab('child')" data-k="mat_tab_child">👶 Child Nutrition</button>
+      <button class="mstab stab" id="mstab-btn-vaccines" onclick="switchMaternalTab('vaccines')" data-k="mat_tab_vaccines">💉 Vaccines</button>
+      <button class="mstab stab" id="mstab-btn-schemes"  onclick="switchMaternalTab('schemes')" data-k="mat_tab_schemes">📋 ICDS Schemes</button>
+    </div>
+
+    <!-- Pregnancy Tracker -->
+    <div id="mtab-pregnancy">
+      <div class="g2">
+        <div class="card">
+          <div class="card-title" data-k="mat_pregnancy_title">🤰 Pregnancy Week Tracker</div>
+          <div class="ai-banner" style="background:var(--purple-bg);border-color:rgba(168,85,247,.2);">
+            <div class="ai-banner-icon" style="background:var(--purple-bg);border-color:rgba(168,85,247,.2);color:var(--purple);">✨</div>
+            <div>
+              <div class="ai-banner-title" style="color:var(--purple);" data-k="mat_edd_title">EDD Calculator + ANC Schedule</div>
+              <div class="ai-banner-sub" data-k="mat_edd_sub">Enter LMP date to see week, due date &amp; next check-up</div>
+            </div>
+          </div>
+          <label id="lmp-label" data-k="mat_lmp_label">Last Menstrual Period (LMP) Date</label>
+          <input type="date" id="lmp-date" style="width:100%;padding:.5rem;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text);font-family:Outfit,sans-serif;"/>
+          <button class="btn btn-b" style="background:var(--purple);border:none;margin-top:.85rem;" onclick="calcPregnancy()" data-k="mat_track_btn">📅 Track My Pregnancy</button>
+          <div style="margin-top:1.1rem;border-top:1px solid var(--border);padding-top:.85rem;">
+            <div class="stitle" data-k="mat_anc_title">📋 ANC Checkup Schedule (All 4 visits)</div>
+            <div id="anc-schedule-list"></div>
+          </div>
+        </div>
+        <div>
+          <div id="pregnancy-result" class="card gap" style="display:none;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Child Nutrition Checker -->
+    <div id="mtab-child" style="display:none;">
+      <div class="g2">
+        <div class="card">
+          <div class="card-title" data-k="mat_child_title">👶 Child Malnutrition Checker</div>
+          <div class="ai-banner">
+            <div class="ai-banner-icon">📏</div>
+            <div>
+              <div class="ai-banner-title" data-k="mat_who_title">WHO Standard — SAM / MAM Assessment</div>
+              <div class="ai-banner-sub" data-k="mat_who_sub">Find nutrition status using MUAC tape + weight</div>
+            </div>
+          </div>
+          <label data-k="mat_age_label">Child Age (months)</label>
+          <input type="number" id="child-age" placeholder="e.g. 18" min="0" max="60"/>
+          <label data-k="mat_gender_label">Gender</label>
+          <select id="child-gender">
+            <option value="M" data-k="mat_gender_male">Male</option>
+            <option value="F" data-k="mat_gender_female">Female</option>
+          </select>
+          <label data-k="mat_weight_label">Weight (kg)</label>
+          <input type="number" id="child-weight" placeholder="e.g. 8.5" step="0.1"/>
+          <label data-k="mat_height_label">Height (cm) — optional</label>
+          <input type="number" id="child-height" placeholder="e.g. 72" step="0.1"/>
+          <label data-k="mat_muac_label">MUAC Tape (cm) — important for accurate result</label>
+          <input type="number" id="child-muac" placeholder="e.g. 12.0" step="0.1"/>
+          <div style="background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:.65rem .8rem;margin:.3rem 0 .5rem;">
+            <div style="font-size:.68rem;font-weight:700;color:var(--text2);margin-bottom:.3rem;" data-k="mat_muac_how">📏 How to measure MUAC?</div>
+            <div style="font-size:.72rem;color:var(--text3);line-height:1.6;" data-k="mat_muac_how_sub">Measure at midpoint between elbow &amp; shoulder on left arm. Applies to 6 months – 5 years.</div>
+          </div>
+          <button class="btn btn-b" onclick="checkMalnutrition()" data-k="mat_check_btn">🔍 Check Nutrition Status</button>
+        </div>
+        <div>
+          <div id="child-result" class="card gap" style="display:none;"></div>
+          <div class="card gap" style="margin-top:1rem;">
+            <div class="card-title" data-k="mat_feed_title">🍽️ Complementary Feeding Guide</div>
+            <div id="feeding-guide"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Vaccine Schedule -->
+    <div id="mtab-vaccines" style="display:none;">
+      <div class="card">
+        <div class="card-title" data-k="mat_vaccine_title">💉 Universal Immunization Schedule (India)</div>
+        <div class="ai-banner">
+          <div class="ai-banner-icon">🏥</div>
+          <div>
+            <div class="ai-banner-title" data-k="mat_vaccine_goi">GOI Recommended Vaccines — All free at PHC / Anganwadi</div>
+            <div class="ai-banner-sub" data-k="mat_vaccine_sub">Complete vaccine schedule from Birth to 14 years</div>
+          </div>
+        </div>
+        <div id="vaccine-list" style="margin-top:.7rem;"></div>
+        <div style="margin-top:.85rem;background:var(--glow2);border:1px solid rgba(34,197,94,.2);border-radius:10px;padding:.75rem .9rem;">
+          <div style="font-size:.78rem;font-weight:600;color:var(--green);margin-bottom:.25rem;" data-k="mat_helpline_title">📞 Immunization Helpline</div>
+          <div style="font-size:.77rem;color:var(--text2);" data-k="mat_helpline_sub">1800-11-6666 (Toll Free) | Contact your Anganwadi worker</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ICDS Schemes -->
+    <div id="mtab-schemes" style="display:none;">
+      <div class="card">
+        <div class="card-title" data-k="mat_schemes_title">📋 Maternal &amp; Child Welfare Schemes</div>
+        <div style="font-size:.8rem;color:var(--text2);margin-bottom:.85rem;" data-k="mat_schemes_sub">Government schemes for pregnant women &amp; children — all free / subsidised</div>
+        <div id="maternal-schemes-list"></div>
+        <div class="emergency" style="margin-top:.75rem;" data-k="mat_anganwadi">🏥 For Anganwadi Centre: 1800-599-0019 (Toll Free)</div>
+      </div>
+    </div>
+  </div><!-- /arogya-panel-maternal -->
+
+  <!-- Medicine Reminder Panel -->
+  <div id="arogya-panel-reminder" style="display:none;">
+    <div id="reminder-root"></div>
+  </div><!-- /arogya-panel-reminder -->
+
+</div><!-- /tab-arogya -->
+
+<!-- ═══ SCHEMES ═══ -->
+<div id="tab-schemes" class="module">
+  <div class="mod-header">
+    <div class="mod-title"><div class="mod-icon ic-a">📋</div><span data-k="schemes_title">Scheme Finder</span></div>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" style="position:absolute;right:-10px;bottom:-18px;width:110px;height:110px;opacity:0.07;pointer-events:none;" fill="#f59e0b">
+      <!-- Government building: pillars + dome + flag -->
+      <!-- base -->
+      <rect x="15" y="95" width="90" height="8" rx="2" fill="#f59e0b"/>
+      <!-- steps -->
+      <rect x="20" y="88" width="80" height="7" rx="1" fill="#f59e0b"/>
+      <rect x="25" y="82" width="70" height="6" rx="1" fill="#f59e0b"/>
+      <!-- pillars -->
+      <rect x="28" y="45" width="8" height="37" rx="2" fill="#f59e0b"/>
+      <rect x="44" y="45" width="8" height="37" rx="2" fill="#f59e0b"/>
+      <rect x="60" y="45" width="8" height="37" rx="2" fill="#f59e0b"/>
+      <rect x="76" y="45" width="8" height="37" rx="2" fill="#f59e0b"/>
+      <rect x="92" y="45" width="8" height="37" rx="2" fill="#f59e0b"/>
+      <!-- entablature -->
+      <rect x="22" y="40" width="78" height="6" rx="1" fill="#f59e0b"/>
+      <!-- dome/triangle pediment -->
+      <polygon points="60,12 18,40 102,40" fill="#f59e0b"/>
+      <!-- flag -->
+      <line x1="60" y1="12" x2="60" y2="2" stroke="#f59e0b" stroke-width="2"/>
+      <polygon points="60,2 75,7 60,12" fill="#f59e0b"/>
+      <!-- door -->
+      <rect x="52" y="68" width="16" height="24" rx="3" fill="white" opacity="0.4"/>
+    </svg>
+    <span class="tag ta">AI Track</span>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <div class="card-title" data-k="your_profile">Your Profile</div>
+      <label data-k="lbl_age2">Age</label><input type="number" id="s-age" placeholder="e.g. 38"/>
+      <label data-k="lbl_income">Annual Income</label>
+      <select id="s-income">
+        <option value="0" data-k="inc0">Below ₹1 Lakh (BPL)</option>
+        <option value="1" data-k="inc1">₹1–2 Lakh</option>
+        <option value="2" data-k="inc2">₹2–5 Lakh</option>
+        <option value="3" data-k="inc3">Above ₹5 Lakh</option>
+      </select>
+      <label data-k="lbl_cat">Category</label>
+      <select id="s-cat"><option>SC</option><option>ST</option><option>OBC</option><option>General</option></select>
+      <label data-k="lbl_occ">Occupation</label>
+      <select id="s-occ">
+        <option data-k="occ1">Farmer</option><option data-k="occ2">Agricultural Labourer</option>
+        <option data-k="occ3">Daily Wage Worker</option><option data-k="occ4">Small Business</option>
+        <option data-k="occ5">Unemployed</option>
+      </select>
+      <label data-k="lbl_land2">Land Holding (Acres)</label><input type="number" id="s-land" placeholder="e.g. 2"/>
+      <label data-k="lbl_gender2">Gender</label>
+      <select id="s-gender">
+        <option data-k="opt_male2">Male</option><option data-k="opt_female2">Female</option><option data-k="opt_other2">Other</option>
+      </select>
+      <button class="btn btn-a" onclick="findSchemes()" id="s-btn" data-k="btn_schemes">Find My Schemes</button>
+    </div>
+    <div>
+      <div id="s-summary" style="display:none;"></div>
+      <div id="s-list"></div>
+      <div id="s-empty" class="card">
+        <div class="empty">
+          <div class="empty-icon">📋</div>
+          <div class="empty-title" data-k="empty_title">Fill Your Profile</div>
+          <div class="empty-sub" data-k="empty_sub">Enter details and click Find My Schemes</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ DASHBOARD ═══ -->
+<div id="tab-dashboard" class="module">
+  <div class="mod-header">
+    <div class="mod-title"><div class="mod-icon ic-g">📊</div><span data-k="dashboard_title">My Farmer Dashboard</span></div>
+    <div style="display:flex;gap:.5rem;">
+      <button class="btn btn-outline btn-sm" onclick="clearDashboard()" data-k="btn_clear_data">🗑 Clear</button>
+      <button class="btn btn-g btn-sm" onclick="generateQR()" data-k="btn_qr">📱 QR Card</button>
+    </div>
+  </div>
+  <div id="dash-setup" class="card" style="display:none;">
+    <div class="card-title" data-k="setup_profile">Setup Your Profile</div>
+    <div class="g2">
+      <div>
+        <label data-k="lbl_farmer_name">Farmer Name</label><input type="text" id="dash-name" data-placeholder-k="ph_name"/>
+        <label data-k="lbl_village">Village / Town</label><input type="text" id="dash-village" data-placeholder-k="ph_village"/>
+        <label data-k="lbl_district">District</label><select id="dash-dist"></select>
+        <label data-k="lbl_land">Total Land (Acres)</label><input type="number" id="dash-land" placeholder="e.g. 5"/>
+      </div>
+      <div>
+        <label data-k="lbl_phone">Phone Number</label><input type="tel" id="dash-phone" placeholder="9876543210"/>
+        <label data-k="lbl_aadhaar_last4">Aadhaar Last 4 digits</label><input type="text" id="dash-aadhaar" placeholder="5678" maxlength="4"/>
+        <label data-k="lbl_bank">Bank Account (last 4)</label><input type="text" id="dash-bank" placeholder="3421" maxlength="4"/>
+        <button class="btn btn-g" onclick="saveProfile()" data-k="btn_save_profile">💾 Save Profile</button>
+      </div>
+    </div>
+  </div>
+  <div id="dash-content">
+    <div id="dash-profile-card" class="card gap" style="display:none;"></div>
+    <div class="g2 gap">
+      <div class="card">
+        <div class="card-title" data-k="my_crops_history">🌾 My Crop History</div>
+        <div id="dash-crops"></div>
+        <button class="btn btn-outline btn-sm" onclick="addCropEntry()" data-k="btn_add_crop" style="width:100%;margin-top:.6rem;">+ Add Crop</button>
+      </div>
+      <div class="card">
+        <div class="card-title" data-k="my_health_visits">🏥 Health Visit History</div>
+        <div id="dash-health"></div>
+        <button class="btn btn-outline btn-sm" onclick="addHealthEntry()" data-k="btn_add_health" style="width:100%;margin-top:.6rem;">+ Add Visit</button>
+      </div>
+    </div>
+    <div class="card gap">
+      <div class="card-title" data-k="my_schemes_claimed">📋 Schemes Claimed / Applied</div>
+      <div id="dash-schemes-list"></div>
+      <button class="btn btn-outline btn-sm" onclick="addSchemeEntry()" data-k="btn_add_scheme" style="width:100%;margin-top:.6rem;">+ Add Scheme</button>
+    </div>
+    <div id="qr-section" class="card gap" style="display:none;">
+      <div class="card-title" data-k="farmer_id_card">📱 Farmer Digital ID Card</div>
+      <div class="qr-wrap"><div id="qr-code"></div><div id="qr-info"></div></div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /main -->
+
+<script src="data/translations.js"></script>
+<script src="data/crops.js"></script>
+<script src="data/hospitals.js"></script>
+<script src="data/symptoms.js"></script>
+<script src="data/schemes.js"></script>
+<script src="data/alerts.js"></script>
+<script src="js/lang.js"></script>
+<script src="js/voice.js"></script>
+<script src="js/alerts.js"></script>
+<script src="js/location.js"></script>
+<script src="js/krishi.js"></script>
+<script src="js/disease.js"></script>
+<script src="js/calendar.js"></script>
+<script src="js/arogya.js"></script>
+<script src="js/reminder.js"></script>
+<script src="js/schemes.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="data/maternal.js"></script>
+<script src="js/maternal.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
